@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Sumeet Electrical Stores — Cable Selection Chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#0f1c1a;
+    --paper-2:#132622;
+    --panel:#152b26;
+    --line: #24443c;
+    --brass:#c99a4b;
+    --brass-bright:#e6b45f;
+    --copper:#c47a4e;
+    --ink:#eef3ee;
+    --ink-dim:#9db3ac;
+    --ink-faint:#6c847d;
+    --ok:#7fd8a3;
+    --mono: 'JetBrains Mono', monospace;
+    --disp: 'Space Grotesk', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0; background:#0f1c1a;}
+  body{
+    background:
+      radial-gradient(circle at 15% -10%, #1a332c 0%, transparent 45%),
+      radial-gradient(circle at 100% 0%, #16302a 0%, transparent 40%),
+      var(--paper);
+    color:var(--ink);
+    font-family: var(--disp);
+    min-height:100vh;
+    padding: 28px 16px 60px;
+  }
+  .wrap{max-width:920px; margin:0 auto;}
+
+  /* header */
+  header{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    gap:16px; margin-bottom:20px; padding-bottom:18px;
+    border-bottom:1px solid var(--line);
+  }
+  .brand-mark{
+    width:46px;height:46px;border:1.5px solid var(--brass);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    font-family:var(--mono); font-weight:700; color:var(--brass-bright); font-size:13px;
+    position:relative;
+  }
+  .brand-mark::after{
+    content:"";position:absolute;inset:5px;border:1px solid var(--brass);border-radius:50%;opacity:.5;
+  }
+  h1{font-size:19px; font-weight:600; margin:0 0 3px; letter-spacing:.2px;}
+  .sub{font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); letter-spacing:.4px; text-transform:uppercase;}
+  .std-tag{
+    font-family:var(--mono); font-size:10.5px; color:var(--ink-dim); text-align:right;
+    line-height:1.6; white-space:nowrap; padding-top:4px;
+  }
+
+  /* tabs */
+  .tabbar{display:flex; gap:6px; margin-bottom:20px;}
+  .tab{
+    flex:1; text-align:center; padding:12px 10px; border:1px solid var(--line); border-radius:8px;
+    background:var(--panel); color:var(--ink-dim); font-family:var(--mono); font-size:12px;
+    letter-spacing:.4px; text-transform:uppercase; cursor:pointer; transition:.12s;
+  }
+  .tab:hover{border-color:var(--brass); color:var(--ink);}
+  .tab.active{background:var(--brass); border-color:var(--brass); color:#12241f; font-weight:700;}
+  .view{display:none;}
+  .view.active{display:block;}
+
+  /* controls */
+  .panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:20px; margin-bottom:18px;
+  }
+  .field-label{
+    font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.8px;
+    color:var(--brass); margin-bottom:9px; display:flex; align-items:center; gap:8px;
+  }
+  .field-label .n{
+    width:16px;height:16px;border-radius:3px;background:var(--brass); color:#12241f;
+    display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;
+  }
+
+  .size-row{display:flex; gap:10px; margin-bottom:20px;}
+  select{
+    flex:1; background:var(--paper-2); border:1px solid var(--line); color:var(--ink);
+    font-family:var(--mono); font-size:15px; padding:11px 12px; border-radius:7px;
+    appearance:none; -webkit-appearance:none; -moz-appearance:none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23c99a4b' stroke-width='2.5'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat:no-repeat; background-position:right 12px center;
+    cursor:pointer;
+  }
+  select:focus{outline:2px solid var(--brass); outline-offset:1px;}
+  select option{background:#0f2621; color:#eef3ee;}
+  .unit-badge{
+    font-family:var(--mono); font-size:13px; font-weight:700; color:var(--brass-bright);
+    display:flex; align-items:center; padding:0 16px; border:1px solid var(--brass); border-radius:7px;
+    background:#0f2621; white-space:nowrap;
+  }
+
+  .core-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px;}
+  .core-btn{
+    background:var(--paper-2); border:1px solid var(--line); color:var(--ink-dim);
+    font-family:var(--mono); font-size:12.5px; font-weight:600; padding:12px 4px;
+    border-radius:7px; cursor:pointer; text-align:center; transition:.12s;
+    line-height:1.3;
+  }
+  .core-btn .core-num{display:block; font-family:var(--disp); font-size:16px; color:var(--ink); margin-bottom:1px;}
+  .core-btn:hover{border-color:var(--brass); color:var(--ink);}
+  .core-btn.active{background:var(--brass); border-color:var(--brass); color:#12241f;}
+  .core-btn.active .core-num{color:#12241f;}
+  .core-btn:disabled{opacity:.3; cursor:not-allowed;}
+  .core-btn:disabled:hover{border-color:var(--line); color:var(--ink-dim);}
+
+  .material-bar{
+    display:flex; align-items:center; gap:12px; margin-bottom:16px; background:var(--panel);
+    border:1px solid var(--line); border-radius:10px; padding:12px 16px; flex-wrap:wrap;
+  }
+  .material-bar .k{
+    font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.6px;
+    color:var(--ink-dim); margin-right:4px;
+  }
+  .material-opts{display:flex; gap:8px; flex:1;}
+  .material-opt{
+    flex:1; text-align:center; padding:10px 14px; border-radius:8px; cursor:pointer;
+    font-family:var(--disp); font-size:14px; font-weight:700; transition:.12s; border:2px solid var(--line);
+    color:var(--ink-dim); background:var(--paper-2);
+  }
+  .material-opt[data-m="AL"]{ }
+  .material-opt[data-m="CU"]{ }
+  .material-opt.active[data-m="AL"]{background:#7c8a92; border-color:#7c8a92; color:#0f1c1a;}
+  .material-opt.active[data-m="CU"]{background:var(--copper); border-color:var(--copper); color:#1c0f08;}
+  .material-opt:hover{color:var(--ink);}
+
+  .motor-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  @media (max-width:560px){ .motor-grid{grid-template-columns:1fr;} }
+  .mf-label{
+    display:block; font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.6px;
+    color:var(--ink-faint); margin-bottom:6px;
+  }
+  .mf-input{
+    width:100%; background:var(--paper-2); border:1px solid var(--line); color:var(--ink);
+    font-family:var(--mono); font-size:15px; padding:10px 12px; border-radius:7px;
+  }
+  .mf-input:focus{outline:2px solid var(--brass); outline-offset:1px; border-color:var(--brass);}
+
+  /* result (gland) */
+  #glandResult{display:none;}
+  .thread-row{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    margin-bottom:14px; background:var(--panel); border:1px solid var(--line); border-radius:9px;
+    padding:12px 16px;
+  }
+  .amp-mccb-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;}
+  @media (max-width:560px){ .amp-mccb-row{grid-template-columns:1fr;} }
+  .amp-mccb-tile{
+    background:var(--paper-2); border:1px solid var(--brass); border-radius:9px; padding:14px 16px;
+  }
+  .amp-mccb-tile .k{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.5px; color:var(--ink-dim); margin-bottom:6px;}
+  .amp-mccb-tile .v{font-family:var(--disp); font-size:20px; font-weight:700; color:var(--brass-bright);}
+  .thread-row .k{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.7px; color:var(--ink-faint);}
+  .thread-opts{display:flex; gap:6px;}
+  .thread-opt{
+    padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:var(--paper-2);
+    color:var(--ink-dim); font-family:var(--mono); font-size:11.5px; cursor:pointer; transition:.12s;
+  }
+  .thread-opt:hover{border-color:var(--brass); color:var(--ink);}
+  .thread-opt.active{background:var(--brass); border-color:var(--brass); color:#12241f; font-weight:700;}
+  .result-head{
+    display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;
+    margin-bottom:16px;
+  }
+  .result-title{font-size:15px; color:var(--ink-dim); font-family:var(--mono);}
+  .result-title b{color:var(--brass-bright); font-family:var(--disp); font-size:19px; font-weight:700;}
+  .construction{display:flex; gap:18px; font-family:var(--mono); font-size:12px; color:var(--ink-faint);}
+  .construction span b{color:var(--ink-dim); font-weight:600;}
+
+  .cards{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;}
+  @media (max-width:560px){ .cards{grid-template-columns:1fr;} }
+  .card{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:9px; padding:16px 18px;
+    position:relative; overflow:hidden;
+  }
+  .card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px;}
+  .card.single::before{background:var(--brass);}
+  .card.double::before{background:var(--copper);}
+  .card-label{
+    font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.7px;
+    color:var(--ink-faint); margin-bottom:10px;
+  }
+  .card-row{display:flex; justify-content:space-between; align-items:baseline; padding:5px 0; border-bottom:1px dashed var(--line);}
+  .card-row:last-child{border-bottom:none;}
+  .card-row .k{font-size:12px; color:var(--ink-dim);}
+  .card-row .v{font-family:var(--mono); font-size:14px; font-weight:600; color:var(--ink);}
+
+  .sibg-row{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:9px;
+    padding:14px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+  }
+  .sibg-row .k{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.7px; color:var(--ink-faint);}
+  .sibg-pair{display:flex; gap:22px;}
+  .sibg-pair div{text-align:right;}
+  .sibg-pair .v{font-family:var(--mono); font-size:14px; font-weight:600; color:var(--ok);}
+  .sibg-pair .lbl{font-size:10px; color:var(--ink-faint); font-family:var(--mono); text-transform:uppercase;}
+
+  .placeholder{text-align:center; padding:40px 20px; color:var(--ink-faint); font-family:var(--mono); font-size:12.5px;}
+  .placeholder .icon{font-size:26px; margin-bottom:10px; opacity:.6;}
+
+  /* current rating view */
+  .subtab-row{display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;}
+  .subtab{
+    padding:8px 14px; border:1px solid var(--line); border-radius:20px; background:var(--paper-2);
+    color:var(--ink-dim); font-family:var(--mono); font-size:11.5px; cursor:pointer; transition:.12s;
+  }
+  .subtab:hover{border-color:var(--copper); color:var(--ink);}
+  .subtab.active{background:var(--copper); border-color:var(--copper); color:#1c0f08; font-weight:700;}
+  .subview{display:none;}
+  .subview.active{display:block;}
+
+  .amp-summary{display:none; margin-bottom:14px;}
+  .amp-summary.active{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px;}
+  .amp-tile{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:9px; padding:14px 16px;
+    position:relative; overflow:hidden;
+  }
+  .amp-tile::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--copper);}
+  .amp-tile .k{font-family:var(--mono); font-size:9.5px; text-transform:uppercase; letter-spacing:.5px; color:var(--ink-faint); margin-bottom:6px;}
+  .amp-tile .v{font-family:var(--disp); font-size:20px; font-weight:700; color:var(--ink);}
+  .amp-tile .v span{font-size:12px; font-family:var(--mono); color:var(--ink-dim); font-weight:500;}
+
+  table.ratetable{width:100%; border-collapse:collapse; font-family:var(--mono); font-size:12px; background:var(--paper-2) !important;}
+  table.ratetable th{
+    text-align:left; padding:8px 10px; background:#0f2621 !important; color:var(--brass-bright) !important;
+    font-size:10px; text-transform:uppercase; letter-spacing:.4px; border-bottom:1px solid var(--brass);
+    position:sticky; top:0; font-weight:700;
+  }
+  table.ratetable td{padding:7px 10px; border-bottom:1px solid var(--line); color:var(--ink) !important; background:var(--paper-2) !important;}
+  table.ratetable tr:nth-child(even) td{background:#122420 !important;}
+  table.ratetable tr:hover td{background:rgba(201,154,75,.12) !important; color:var(--ink) !important;}
+  table.ratetable tr.hl td{background:rgba(201,154,75,.22) !important; color:var(--ink) !important; font-weight:700;}
+  .table-scroll{max-height:420px; overflow:auto; border:1px solid var(--line); border-radius:9px; background:var(--paper-2) !important;}
+  .table-scroll::-webkit-scrollbar{width:8px; height:8px;}
+  .table-scroll::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px;}
+
+  .copper-note{
+    margin-top:12px; font-family:var(--mono); font-size:11px; color:var(--ink-faint);
+    background:var(--paper-2); border:1px solid var(--line); border-radius:8px; padding:10px 14px;
+  }
+  .copper-note b{color:var(--brass-bright);}
+
+  footer{
+    margin-top:22px; font-family:var(--mono); font-size:10.5px; color:var(--ink-faint);
+    line-height:1.7; border-top:1px solid var(--line); padding-top:16px;
+  }
+  footer b{color:var(--ink-dim);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div style="display:flex; gap:14px; align-items:flex-start;">
+      <div class="brand-mark">SES</div>
+      <div>
+        <h1>Sumeet Electrical Stores</h1>
+        <div class="sub">Cable Selection Chart</div>
+      </div>
+    </div>
+    <div class="std-tag">IS 12943 / IEC-62444<br>BS 6121 : PART 1<br>IS 3961</div>
+  </header>
+
+  <div class="material-bar">
+    <span class="k">Conductor</span>
+    <div class="material-opts" id="materialOpts">
+      <div class="material-opt active" data-m="AL">Aluminium</div>
+      <div class="material-opt" data-m="CU">Copper</div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <div class="tab active" data-view="glandView">Gland Selector</div>
+    <div class="tab" data-view="ampView">Current Rating Chart</div>
+  </div>
+
+  <!-- ===================== GLAND SELECTOR ===================== -->
+  <div class="view active" id="glandView">
+    <div class="panel">
+      <div class="field-label"><span class="n">1</span> Cable Size (sq.mm)</div>
+      <div class="size-row">
+        <select id="sizeSelect"></select>
+        <div class="unit-badge">sq.mm</div>
+      </div>
+
+      <div class="field-label"><span class="n">2</span> Number of Cores</div>
+      <div class="core-grid" id="coreGrid"></div>
+    </div>
+
+    <div id="glandResult">
+      <div class="result-head">
+        <div class="result-title"><b id="rSize"></b> &nbsp;/&nbsp; <span id="rCore"></span></div>
+        <div class="construction">
+          <span>OVERALL DIA <b id="rOD"></b> mm</span>
+          <span>U/ARMOUR DIA <b id="rAD"></b> mm</span>
+        </div>
+      </div>
+
+      <div class="amp-mccb-row" id="ampMccbRow" style="grid-template-columns:repeat(3,1fr);">
+        <div class="amp-mccb-tile">
+          <div class="k">Current Rating (<span id="matLabel1">Al</span>, XLPE, air)</div>
+          <div class="v" id="rAmp">—</div>
+        </div>
+        <div class="amp-mccb-tile">
+          <div class="k">Suggested MCCB</div>
+          <div class="v" id="rMccb">—</div>
+        </div>
+        <div class="amp-mccb-tile">
+          <div class="k">Suitable Motor Load</div>
+          <div class="v" id="rMotorHp">—</div>
+        </div>
+      </div>
+      <div class="copper-note" id="rMotorNote" style="margin-bottom:14px;"></div>
+
+      <div class="thread-row">
+        <div class="k">Entry Thread Type</div>
+        <div class="thread-opts" id="threadOpts">
+          <div class="thread-opt active" data-t="ET">ET</div>
+          <div class="thread-opt" data-t="M">Metric (M)</div>
+          <div class="thread-opt" data-t="NPT">NPT</div>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card single">
+          <div class="card-label">Single Compression Gland</div>
+          <div class="card-row"><span class="k">Thread Size</span><span class="v" id="sThread"></span></div>
+          <div class="card-row"><span class="k">Size</span><span class="v" id="sSingle"></span></div>
+        </div>
+        <div class="card double">
+          <div class="card-label">Double Compression / FLP Gland</div>
+          <div class="card-row"><span class="k">Thread Size</span><span class="v" id="sThreadD"></span></div>
+          <div class="card-row"><span class="k">Size</span><span class="v" id="sDouble"></span></div>
+        </div>
+      </div>
+
+      <div class="sibg-row">
+        <div class="k">Shrouded (Insulated Body) Version</div>
+        <div class="sibg-pair">
+          <div><div class="v" id="sSibg"></div><div class="lbl">Shroud Size</div></div>
+          <div><div class="v" id="sRubber"></div><div class="lbl">Rubber Ring Size</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="placeholder" id="glandPlaceholder">
+      <div class="icon">◎</div>
+      Select a cable size and core count to view the gland selection
+    </div>
+  </div>
+
+  <!-- ===================== CURRENT RATING ===================== -->
+  <div class="view" id="ampView">
+
+    <div class="panel">
+      <div class="field-label"><span class="n">1</span> Cable Category</div>
+      <div class="core-grid" id="catGrid" style="grid-template-columns:repeat(2,1fr);">
+        <div class="core-btn active" data-cat="ARM"><span class="core-num">⬛</span>Armoured Power</div>
+        <div class="core-btn" data-cat="FLEX"><span class="core-num">➰</span>Flexible / Building Wire</div>
+      </div>
+
+      <div id="armouredFields">
+        <div class="field-label" style="margin-top:16px;"><span class="n">2</span> Insulation / Voltage Class</div>
+        <select id="voltSelect" style="width:100%; margin-bottom:6px;"></select>
+        <div class="copper-note" id="voltCuNote" style="display:none; margin:0 0 16px;">Polycab Copper Armoured — 1100V grade (Air rating only, per source chart).</div>
+
+        <div class="field-label"><span class="n">3</span> Cores</div>
+        <div class="core-grid" id="ampCoreGrid"></div>
+
+        <div class="field-label" style="margin-top:16px;"><span class="n">4</span> Laid In</div>
+        <div class="core-grid" id="layGrid" style="grid-template-columns:repeat(2,1fr);">
+          <div class="core-btn active" data-lay="AIR"><span class="core-num">≋</span>Air</div>
+          <div class="core-btn" data-lay="GND"><span class="core-num">▤</span>Ground</div>
+        </div>
+      </div>
+
+      <div class="field-label" style="margin-top:16px;"><span class="n">5</span> Cable Size (sq.mm)</div>
+      <div class="size-row">
+        <select id="ampSizeSelect"></select>
+        <div class="unit-badge">sq.mm</div>
+      </div>
+    </div>
+
+    <div id="quickResult" style="display:none; margin-bottom:18px;">
+      <div class="amp-mccb-row" style="grid-template-columns:repeat(3,1fr);">
+        <div class="amp-mccb-tile"><div class="k">Current Rating (<span id="qMatLabel">Al</span>)</div><div class="v" id="qAmp">—</div></div>
+        <div class="amp-mccb-tile"><div class="k">Approx. Cable OD</div><div class="v" id="qOd">—</div></div>
+        <div class="amp-mccb-tile"><div class="k">Suggested MCCB</div><div class="v" id="qMccb">—</div></div>
+      </div>
+      <div class="copper-note" id="qNote"></div>
+    </div>
+
+    <div class="subtab-row">
+      <div class="subtab active" data-sub="ratingView">Aluminium — PVC/XLPE Rating (LT &amp; HT)</div>
+      <div class="subtab" data-sub="polycabView">Polycab Copper Armoured (1100V)</div>
+      <div class="subtab" data-sub="motorView">Motor Load Current &amp; Cable Size</div>
+      <div class="subtab" data-sub="spdView">SPD Selection</div>
+    </div>
+
+    <!-- rating table 1: aluminium conductor, all voltage classes -->
+    <div class="subview active" id="ratingView">
+      <div class="table-scroll">
+        <table class="ratetable" id="ratingTable">
+          <thead>
+            <tr>
+              <th>Sq.mm</th>
+              <th>Flexible<br>Amp</th>
+              <th>1.1kV PVC<br>Air</th>
+              <th>1.1kV PVC<br>Ground</th>
+              <th>1.1kV XLPE<br>Air</th>
+              <th>1.1kV XLPE<br>Ground</th>
+              <th>3.3-11kV PVC<br>Air</th>
+              <th>3.3-11kV PVC<br>Ground</th>
+              <th>1 Core XLPE<br>Air</th>
+              <th>1 Core XLPE<br>Ground</th>
+              <th>3 Core HT XLPE<br>Air</th>
+              <th>3 Core HT XLPE<br>Ground</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="copper-note" id="ratingMaterialNote">Showing Aluminium conductor values (as printed in the source chart).</div>
+    </div>
+
+    <!-- rating table 2: polycab copper armoured/unarmoured 1100V -->
+    <div class="subview" id="polycabView">
+      <div class="copper-note" id="polycabMaterialNote" style="display:none;">This table lists <b>Copper</b> conductor data only. Switch the Conductor toggle above to Copper to view it.</div>
+      <div id="polycabTableWrap">
+      <div class="amp-summary" id="polycabSummary"></div>
+      <div class="table-scroll">
+        <table class="ratetable" id="polycabTable">
+          <thead>
+            <tr><th>Sq.mm</th><th>Twin Core Amp</th><th>3, 3.5, 4 Core Amp</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="copper-note">Polycab Copper, armoured / unarmoured cables — 1100V grade, rating <b>in air</b>.</div>
+      </div>
+    </div>
+
+    <!-- rating table 3: motor load -->
+    <div class="subview" id="motorView">
+
+      <div class="panel">
+        <div class="field-label"><span class="n">1</span> Load / Motor Selection — Calculate from Formula</div>
+        <div class="motor-grid">
+          <div>
+            <label class="mf-label">Load</label>
+            <input type="number" id="mHp" class="mf-input" placeholder="e.g. 25" step="any" min="0">
+          </div>
+          <div>
+            <label class="mf-label">Unit</label>
+            <div class="core-grid" id="mUnitGrid" style="grid-template-columns:repeat(2,1fr);">
+              <div class="core-btn active" data-unit="HP">HP</div>
+              <div class="core-btn" data-unit="KW">kW</div>
+            </div>
+          </div>
+          <div>
+            <label class="mf-label">System</label>
+            <div class="core-grid" id="mPhaseGrid" style="grid-template-columns:repeat(2,1fr);">
+              <div class="core-btn" data-ph="1">1φ, 220V</div>
+              <div class="core-btn active" data-ph="3">3φ 4-Wire, 415/440V</div>
+            </div>
+          </div>
+          <div>
+            <label class="mf-label">Voltage (V)</label>
+            <input type="number" id="mVolt" class="mf-input" value="415" step="any" min="0">
+          </div>
+          <div>
+            <label class="mf-label">Power Factor</label>
+            <input type="number" id="mPf" class="mf-input" value="0.8" step="0.01" min="0.1" max="1">
+          </div>
+          <div>
+            <label class="mf-label">Efficiency %</label>
+            <input type="number" id="mEff" class="mf-input" value="85" step="1" min="10" max="100">
+          </div>
+        </div>
+      </div>
+
+      <div id="motorResult" style="display:none; margin-bottom:18px;">
+        <div class="amp-mccb-row" style="grid-template-columns:repeat(3,1fr);">
+          <div class="amp-mccb-tile"><div class="k">Full Load Current</div><div class="v" id="mAmp">—</div></div>
+          <div class="amp-mccb-tile"><div class="k">Recommended Cable (<span id="mMatLabel">Al</span>)</div><div class="v" id="mCable">—</div></div>
+          <div class="amp-mccb-tile"><div class="k">Suggested Breaker</div><div class="v" id="mBreaker">—</div></div>
+        </div>
+        <div class="amp-mccb-row" style="grid-template-columns:repeat(2,1fr); margin-top:12px;">
+          <div class="amp-mccb-tile"><div class="k">Gland — Thread Size</div><div class="v" id="mGland" style="font-size:15px;">—</div></div>
+          <div class="amp-mccb-tile"><div class="k">Breaker Poles</div><div class="v" id="mPoles">—</div></div>
+        </div>
+        <div class="copper-note" id="mNote"></div>
+      </div>
+
+      <div class="field-label" style="margin:4px 0 10px;"><span class="n">2</span> Standard Reference Table</div>
+      <div class="table-scroll">
+        <table class="ratetable" id="motorTable">
+          <thead>
+            <tr><th>H.P.</th><th>K.W.</th><th>Single Phase Amp</th><th>Three Phase Amp</th><th>Cable Cu (sq.mm)</th><th>Cable Al (sq.mm)</th><th>Suggested MCB/MCCB</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="copper-note">Estimated full load current for motors, with recommended cable size (Copper / Aluminium).</div>
+    </div>
+
+    <!-- SPD selection -->
+    <div class="subview" id="spdView">
+      <div class="panel">
+        <div class="field-label"><span class="n">1</span> Installation / Application</div>
+        <select id="spdApp" style="width:100%; margin-bottom:6px;">
+          <option value="main_no_lps">Main LV panel — standard urban supply, no external lightning protection system</option>
+          <option value="main_lps">Main incomer — building has external lightning protection (LPS) or direct overhead LT/HT line</option>
+          <option value="sub_db">Sub-distribution board — downstream of an existing main SPD</option>
+          <option value="motor_panel">Motor control panel / industrial machine panel</option>
+          <option value="point_use">Point of use — sensitive electronics (VFD, PLC, servers, instrumentation)</option>
+          <option value="solar_outdoor">Rooftop solar / exposed outdoor installation</option>
+        </select>
+      </div>
+
+      <div id="spdResult">
+        <div class="amp-mccb-row" style="grid-template-columns:repeat(2,1fr);">
+          <div class="amp-mccb-tile"><div class="k">Recommended SPD Type</div><div class="v" id="spdType">—</div></div>
+          <div class="amp-mccb-tile"><div class="k">Typical Uc Rating</div><div class="v" id="spdUc">—</div></div>
+        </div>
+        <div class="copper-note" id="spdNote"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <b>Note —</b> The gland chart is a single Polycab-based reference (by overall / under-armour diameter), not split by conductor material — dimensions apply whether the cable is aluminium or copper armoured. Current-rating tables above are conductor-specific as labelled. Verify actual cable construction before final selection; for atmosphere protection or higher IP requirements, select gland material other than brass.
+  </footer>
+
+</div>
+
+<script>
+/* =========================================================
+   GLAND DATA — Polycab 1100V LT cable selection chart
+   ========================================================= */
+const GLAND = {
+  "1": { label: "1 Core", rows: [
+    [4,11,6,'3/8"','5','001S','1216','R-1210'],
+    [6,12,7,'3/8"','5','001S','1216','R-1211'],
+    [10,13,8,'1/2"','5','01S','1616','R-1611'],
+    [16,14,9,'1/2"','5','01S','1616','R-1613'],
+    [25,15,10,'1/2"','5','01S','1616','R-1613'],
+    [35,16,11,'5/8"','5','01S','1616, 1619','R-1615'],
+    [50,18,13,'3/4"','4','01','2119, 2125','R-2116'],
+    [70,20,14.5,'1"','3','02','2125','R-2120'],
+    [95,21,16,'1"','2','03','2125','R-2120'],
+    [120,22,17,'1"','2','03','2125','R-2120'],
+    [150,24,19,'1-1/8"','2','04','2925, 2932','R-2925'],
+    [185,26,21,'1-1/4"','1','04','2932','R-2925'],
+    [240,29,24,'1-1/4"','1','05','2932, 2938','R-2927'],
+    [300,32,27,'1-3/8"','11','06','3638','R-3631'],
+    [400,36,31,'1-1/2"','00','07','3638','R-3635'],
+    [500,40,34,'1-3/4"','38','08','4251','R-4238'],
+    [630,44,28.5,'1-3/4"','001','09','4251','R-4242'],
+    [800,48,42,'2"','002','010','5451','R-5446'],
+    [1000,53,46,'2-1/4"','003','011','5463','R-5450'],
+  ]},
+  "2": { label: "2 Core", rows: [
+    [1.5,12.5,7.5,'3/8"','5','001S','1216','R-1211'],
+    [2.5,13.5,8.5,'1/2"','5','01S','1616','R-1613'],
+    [4,15,9.5,'1/2"','5','01S','1616','R-1613'],
+    [6,16,10.5,'5/8"','5','01S','1616, 1619','R-1615'],
+    [10,18,12.5,'3/4"','4','1','2119, 2125','R-2116'],
+    [16,18,13,'3/4"','4','1','2119, 2125','R-2116'],
+    [25,20,15,'1"','3','2','2125','R-2120'],
+    [35,21.5,16.5,'1"','2','3','2125','R-2120'],
+    [50,24.5,19.5,'1-1/8"','2','04','2925, 2932','R-2925'],
+    [70,28,23,'1-1/4"','1','05','2932, 2938','R-2927'],
+    [95,31,24,'1-3/8"','11','06','2932','R-2929'],
+    [120,33,28,'1-3/8"','0','06','3638','R-3633'],
+    [150,37,31,'1-1/2"','00','07','3638','R-3637'],
+    [185,40.5,34.5,'1-3/4"','38','08','4251','R-4238'],
+    [240,45,38,'2"','002','09','4251','R-4242'],
+    [300,50,43,'2-1/4"','002','010','5451','R-5448'],
+    [400,56,49,'2-1/2"','003','011','6063','R-6055'],
+    [500,62.5,55,'2-3/4"','0033','012','6063','R-6060'],
+  ]},
+  "3": { label: "3 Core", rows: [
+    [1.5,12.5,7.5,'3/8"','5','001S','1216','R-1211'],
+    [2.5,14,9,'1/2"','5','01S','1616','R-1613'],
+    [4,15.5,10.5,'5/8"','5','01S','1616, 1619','R-1615'],
+    [6,17,12,'3/4"','4','01','1616, 1619','R-1615'],
+    [10,19,14,'7/8"','4','02','2119, 2125','R-2118'],
+    [16,20,15,'1"','3','02','2125','R-2120'],
+    [25,22,17,'1"','2','03','2125','R-2120'],
+    [35,25,20,'1-1/4"','1','04','2932, 2938','R-2925'],
+    [50,27,22,'1-1/4"','1','05','2932, 2938','R-2925'],
+    [70,31,26,'1-3/8"','11','06','2932','R-2929'],
+    [95,34,29,'1-1/2"','0','07','3638','R-3633'],
+    [120,38,32.5,'1-1/2"','0','08','3638','R-3637'],
+    [150,42,36,'1-3/4"','38','09','4251','R-4240'],
+    [185,46,40,'2"','002','09','4251','R-4244'],
+    [240,52,45.5,'2-1/4"','003','010','5463','R-5450'],
+    [300,56.5,50,'2-1/2"','003','011','6063','R-6055'],
+    [400,64,57,'2-3/4"','0033','012','6675','R-6662'],
+    [500,72,64,'3"','004','013','7882','R-7870'],
+  ]},
+  "3.5": { label: "3.5 Core", rows: [
+    [25,23.5,18.5,'1-1/8"','2','04','2925, 2932','R-2923'],
+    [35,26,21,'1-1/4"','1','04','2932','R-2925'],
+    [50,30,25,'1-1/4"','1','05','2932, 2938','R-2929'],
+    [70,32.5,27.5,'1-3/8"','11','06','3638','R-3631'],
+    [95,36.5,31,'1-1/2"','0','07','3638','R-3635'],
+    [120,40.5,35,'1-3/4"','38','08','4251','R-4238'],
+    [150,44,38,'1-3/4"','001','09','4251','R-4242'],
+    [185,50,43,'2-1/4"','002','010','5451','R-5448'],
+    [240,55,48,'2-1/4"','003','011','6063','R-6053'],
+    [300,61,54,'2-3/4"','0033','012','6063','R-6060'],
+    [400,68,60,'3"','004','013S','7882','R-7868'],
+    [500,75,67,'3-1/4"','004','013','7882','R-7870'],
+  ]},
+  "4": { label: "4 Core", rows: [
+    [1.5,15,10,'1/2"','5','01S','1616','R-1613'],
+    [2.5,16.5,11.5,'3/4"','5','01','1616, 1619','R-1615'],
+    [4,18,13,'3/4"','4','01','2119, 2125','R-2116'],
+    [6,19.5,14.5,'7/8"','3','02','2119, 2125','R-2118'],
+    [10,20,15,'1"','3','02','2125','R-2120'],
+    [16,23,18,'1-1/8"','2','04','2925, 2932','R-2923'],
+    [25,24,19,'1-1/8"','2','04','2925, 2932','R-2925'],
+    [35,27,22,'1-1/4"','1','05','2932, 2938','R-2925'],
+    [50,31,25,'1-3/8"','11','06','2932','R-2929'],
+    [70,35,29,'1-1/2"','0','07','3638','R-3635'],
+    [95,38,32,'1-1/2"','00','08','3638','R-3637'],
+    [120,42,36,'1-3/4"','38','09','4251','R-4240'],
+    [150,46,40,'2"','002','09','4251','R-4244'],
+    [185,51,44,'2-1/4"','002','010','5451','R-5448'],
+    [240,58,51,'2-1/2"','003','011','6063','R-6058'],
+    [300,66,59,'2-3/4"','0033','012','6675','R-6664'],
+    [400,72,64,'3"','004','013','7882','R-7870'],
+    [500,80,72,'3-1/2"','005','014','8490','R-8480'],
+  ]}
+};
+const CORE_ORDER = ["1","2","3","3.5","4"];
+let selectedCore = null, selectedSize = null, selectedThread = "ET";
+let selectedMaterial = "AL"; // AL or CU — shared across both tabs
+
+// Standard MCCB frame ratings (industry-standard series, generic — not manufacturer-specific)
+const MCCB_SIZES = [16,20,25,32,40,50,63,80,100,125,160,200,225,250,300,315,350,400,500,600,630,800];
+function suggestMccb(ampRating){
+  if(ampRating === null || ampRating === undefined) return null;
+  const candidates = MCCB_SIZES.filter(m => m <= ampRating);
+  return candidates.length ? candidates[candidates.length - 1] + ' A' : null;
+}
+
+function inchStrToMM(str){
+  // Parses strings like '3/8"', '1-1/8"', '2-3/4"', '4-1/2"'
+  const clean = str.replace(/"/g,'').trim();
+  const parts = clean.split('-');
+  let whole = 0, frac = 0;
+  if(parts.length === 2){ whole = parseFloat(parts[0]); frac = parts[1]; }
+  else { frac = parts[0]; }
+  let fracVal = 0;
+  if(frac.includes('/')){
+    const [n,d] = frac.split('/').map(Number);
+    fracVal = n/d;
+  } else {
+    fracVal = parseFloat(frac) || 0;
+  }
+  const decimalInch = whole + fracVal;
+  return Math.round(decimalInch * 25.4 * 10) / 10;
+}
+
+function allGlandSizes(){
+  const s = new Set();
+  Object.values(GLAND).forEach(d => d.rows.forEach(r => s.add(r[0])));
+  return Array.from(s).sort((a,b)=>a-b);
+}
+function populateGlandSizes(){
+  const sel = document.getElementById('sizeSelect');
+  sel.innerHTML = '<option value="">— select —</option>';
+  allGlandSizes().forEach(sz => {
+    const opt = document.createElement('option');
+    opt.value = sz; opt.textContent = sz;
+    sel.appendChild(opt);
+  });
+}
+function buildCoreGrid(){
+  const grid = document.getElementById('coreGrid');
+  grid.innerHTML = '';
+  CORE_ORDER.forEach(c => {
+    const btn = document.createElement('div');
+    btn.className = 'core-btn';
+    btn.dataset.core = c;
+    btn.innerHTML = `<span class="core-num">${c}</span>Core`;
+    btn.addEventListener('click', () => {
+      selectedCore = c;
+      refreshCoreStates();
+      renderGland();
+    });
+    grid.appendChild(btn);
+  });
+}
+function refreshCoreStates(){
+  document.querySelectorAll('.core-btn').forEach(b => {
+    const c = b.dataset.core;
+    b.classList.toggle('active', c === selectedCore);
+    b.disabled = selectedSize !== null && !GLAND[c].rows.some(r => r[0] === selectedSize);
+  });
+}
+function renderGland(){
+  const result = document.getElementById('glandResult');
+  const placeholder = document.getElementById('glandPlaceholder');
+  if(selectedSize === null || selectedCore === null){
+    result.style.display = 'none'; placeholder.style.display = 'block';
+    placeholder.innerHTML = '<div class="icon">◎</div>Select a cable size and core count to view the gland selection';
+    return;
+  }
+  const row = GLAND[selectedCore].rows.find(r => r[0] === selectedSize);
+  if(!row){
+    result.style.display = 'none'; placeholder.style.display = 'block';
+    placeholder.innerHTML = `<div class="icon">⚠</div>${selectedSize} sq.mm is not listed for ${GLAND[selectedCore].label} cables. Try another core count.`;
+    return;
+  }
+  placeholder.style.display = 'none'; result.style.display = 'block';
+  const [size, od, ad, flange, singleRef, doubleRef, sibg, rubber] = row;
+  document.getElementById('rSize').textContent = size + ' sq.mm';
+  document.getElementById('rCore').textContent = GLAND[selectedCore].label + ' Power Cable';
+  document.getElementById('rOD').textContent = od;
+  document.getElementById('rAD').textContent = ad;
+
+  const ratingRow = RATING.find(r => r[0] === size);
+  const baseAmp = ratingRow ? ratingRow[4] : null; // LT XLPE, air (Aluminium base value)
+  const amp = baseAmp === null ? null : (selectedMaterial === 'CU' ? Math.round(baseAmp * 1.25) : baseAmp);
+  document.getElementById('matLabel1').textContent = selectedMaterial === 'CU' ? 'Cu' : 'Al';
+  document.getElementById('rAmp').textContent = amp === null ? 'N/A for this size' : amp + ' A';
+  document.getElementById('rMccb').textContent = suggestMccb(amp) || 'N/A';
+
+  const motorMatch = motorHpForCableSize(size, selectedMaterial);
+  document.getElementById('rMotorHp').textContent = motorMatch ? 'Up to ' + motorMatch[0] + ' HP' : 'Below smallest listed motor';
+  document.getElementById('rMotorNote').textContent = motorMatch
+    ? `Per the standard motor-sizing table (${selectedMaterial === 'CU' ? 'Copper' : 'Aluminium'}) — this cable size is adequate up to a ${motorMatch[0]} HP, ${motorMatch[3] ? motorMatch[3] + 'A three-phase' : ''} motor.`
+    : 'This cable size is smaller than what the motor-sizing table recommends even for its smallest listed motor — check the Current Rating tab\'s Motor calculator for exact HP-to-cable matching.';
+
+  const mm = inchStrToMM(flange);
+  const threadText = selectedThread === 'ET'
+    ? `${flange} (${mm} mm)`
+    : `${mm} mm bore — confirm exact ${selectedThread === 'M' ? 'Metric' : 'NPT'} designation with supplier`;
+  document.getElementById('sThread').textContent = threadText;
+  document.getElementById('sThreadD').textContent = threadText;
+  document.getElementById('sSingle').textContent = singleRef;
+  document.getElementById('sDouble').textContent = doubleRef;
+  document.getElementById('sSibg').textContent = sibg;
+  document.getElementById('sRubber').textContent = rubber.replace(/^R-/, '');
+}
+document.getElementById('threadOpts').addEventListener('click', (e) => {
+  const opt = e.target.closest('.thread-opt');
+  if(!opt) return;
+  document.querySelectorAll('.thread-opt').forEach(o => o.classList.remove('active'));
+  opt.classList.add('active');
+  selectedThread = opt.dataset.t;
+  renderGland();
+});
+document.getElementById('sizeSelect').addEventListener('change', (e) => {
+  selectedSize = e.target.value === '' ? null : parseFloat(e.target.value);
+  refreshCoreStates(); renderGland();
+});
+
+/* =========================================================
+   CURRENT RATING DATA
+   ========================================================= */
+// [sqmm, flexibleAmp, pvc1_1Air, pvc1_1Gnd, xlpe1_1Air, xlpe1_1Gnd, pvcHtAir, pvcHtGnd, xlpe1coreAir, xlpe1coreGnd, xlpe3coreAir, xlpe3coreGnd] — Aluminium conductor
+const RATING = [
+  [0.5,4,null,null,null,null,null,null,null,null,null,null],
+  [0.75,7,null,null,null,null,null,null,null,null,null,null],
+  [1,12,null,null,null,null,null,null,null,null,null,null],
+  [1.5,16,13,16,null,null,null,null,null,null,null,null],
+  [2.5,22,18,21,null,null,null,null,null,null,null,null],
+  [4,29,23,28,31,34,null,null,null,null,null,null],
+  [6,37,30,35,50,43,null,null,null,null,null,null],
+  [10,51,40,46,67,57,null,null,null,null,null,null],
+  [16,68,51,60,70,73,null,null,null,null,null,null],
+  [25,86,70,76,96,94,null,null,null,null,null,null],
+  [35,110,86,92,117,113,86,86,145,120,125,115],
+  [50,145,105,110,142,133,105,100,170,140,150,130],
+  [70,215,130,132,179,164,130,125,215,175,190,160],
+  [95,260,155,165,221,196,155,150,260,205,230,190],
+  [120,305,180,185,257,223,180,170,305,235,260,220],
+  [150,355,205,210,292,249,205,195,345,260,295,245],
+  [185,415,240,235,337,282,235,220,395,295,335,275],
+  [240,500,280,275,399,326,270,250,470,340,395,315],
+  [300,585,315,305,455,367,310,280,540,385,450,355],
+  [400,695,375,335,530,418,365,315,630,440,520,400],
+  [500,500,410,350,612,470,420,355,730,495,null,null],
+  [630,905,null,null,707,529,null,null,840,560,null,null],
+  [800,1050,null,null,null,null,null,null,960,620,null,null],
+  [1000,1185,null,null,null,null,null,null,1070,680,null,null],
+];
+
+// [sqmm, twinCoreAmp, threeFourCoreAmp] — Polycab Copper armoured/unarmoured 1100V, in air
+const POLYCAB_CU = [
+  [1.5,20,17],[2.5,27,24],[4,35,30],[6,45,39],[10,60,52],[16,78,66],
+  [25,105,90],[35,125,110],[50,155,135],[70,195,165],[95,230,200],
+  [120,265,235],[150,305,265],[185,350,305],[240,410,355],[300,465,400],[400,530,455],
+];
+
+// [hp, kw, singlePhaseAmp, threePhaseAmp, cableCu, cableAl]
+const MOTOR = [
+  [0.5,0.37,3.7,1.0,1.5,2.5],[0.75,0.55,5.0,1.3,1.5,2.5],[1.00,0.75,6.5,1.9,1.5,2.5],
+  [1.50,1.10,11.5,2.6,1.5,2.5],[2.00,1.50,null,3.7,1.5,2.5],[3.00,2.20,null,4.8,1.5,2.5],
+  [5.00,3.70,null,7.8,1.5,2.5],[7.5,5.50,null,11.2,1.5,2.5],[10.0,7.50,null,16.0,2.5,4.0],
+  [12.5,9.30,null,19.0,2.5,4.0],[15.0,11.00,null,22.0,4.0,6.0],[20.0,15.00,null,29.0,6.0,10.0],
+  [25.0,18.50,null,34.0,10.0,16.0],[30.0,22.00,null,41.0,10.0,16.0],[35.0,26.00,null,47.0,16.0,25.0],
+  [40.0,30.00,null,54.0,16.0,25.0],[50.0,37.00,null,67.0,25.0,35.0],[60.0,45.00,null,80.0,35.0,50.0],
+  [75.0,55.00,null,97.0,50.0,70.0],[100.0,75.00,null,131.0,70.0,95.0],[125.0,90.00,null,152.0,95,'120/150'],
+  [150.0,110.00,null,191.0,150,185],[180.0,132.0,null,229.0,185,240],[192.0,143.0,null,248.0,185,240],
+];
+
+const dash = v => (v === null || v === undefined) ? '—' : v;
+
+function fillRatingTable(){
+  const tbody = document.querySelector('#ratingTable tbody');
+  tbody.innerHTML = '';
+  const isCu = selectedMaterial === 'CU';
+  RATING.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.dataset.size = r[0];
+    const scaledRest = r.slice(2).map(v => v === null ? null : (isCu ? Math.round(v * 1.25) : v));
+    tr.innerHTML = `<td><b style="color:var(--ink)">${r[0]}</b></td><td>${dash(r[1])}</td>` + scaledRest.map(v=>`<td>${dash(v)}</td>`).join('');
+    tbody.appendChild(tr);
+  });
+  document.getElementById('ratingMaterialNote').textContent = isCu
+    ? 'Showing Copper values — calculated as Aluminium rating × 1.25 per manufacturer note. Verify against manufacturer data before finalising.'
+    : 'Showing Aluminium conductor values (as printed in the source chart).';
+}
+function fillPolycabTable(){
+  const tbody = document.querySelector('#polycabTable tbody');
+  tbody.innerHTML = '';
+  POLYCAB_CU.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.dataset.size = r[0];
+    tr.innerHTML = `<td><b style="color:var(--ink)">${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+function motorHpForCableSize(size, material){
+  // Largest motor HP whose standard recommended cable size (from the motor-sizing
+  // table) is at or below the given cable size — i.e. the biggest motor this cable
+  // is rated to serve, per the manufacturer's own table (accounts for starting
+  // current/voltage-drop margin, not just steady-state ampacity).
+  const col = material === 'CU' ? 4 : 5;
+  let best = null;
+  MOTOR.forEach(r => { if(r[col] <= size) best = r; });
+  return best; // {0:hp, ...} or null if even the smallest motor needs a bigger cable
+}
+
+function findMotorCable(hp, material){
+  // Motor cable sizing must account for starting/inrush current and voltage drop —
+  // not just steady-state ampacity. Use the manufacturer's own motor-sizing table
+  // (MOTOR array) rather than a raw current-vs-ampacity match, which under-sizes badly.
+  const row = MOTOR.find(r => r[0] >= hp);
+  if(!row) return null;
+  const size = material === 'CU' ? row[4] : row[5];
+  return { size, matchedHp: row[0], exact: row[0] === hp };
+}
+
+function computeMotorFromFormula(){
+  const loadVal = parseFloat(document.getElementById('mHp').value);
+  const unit = document.querySelector('#mUnitGrid .core-btn.active').dataset.unit;
+  const hp = unit === 'KW' ? loadVal / 0.746 : loadVal;
+  const phase = document.querySelector('#mPhaseGrid .core-btn.active').dataset.ph;
+  const V = parseFloat(document.getElementById('mVolt').value);
+  const pf = parseFloat(document.getElementById('mPf').value);
+  const effPct = parseFloat(document.getElementById('mEff').value);
+  const box = document.getElementById('motorResult');
+  if(!loadVal || !V || !pf || !effPct){ box.style.display = 'none'; return; }
+  const eff = effPct / 100;
+  const watts = hp * 746;
+  let amp = phase === '3' ? watts / (Math.sqrt(3) * V * pf * eff) : watts / (V * pf * eff);
+  amp = Math.round(amp * 10) / 10;
+
+  box.style.display = 'block';
+  document.getElementById('mAmp').textContent = amp + ' A';
+  document.getElementById('mMatLabel').textContent = selectedMaterial === 'CU' ? 'Cu' : 'Al';
+
+  const cableRes = findMotorCable(hp, selectedMaterial);
+  document.getElementById('mCable').textContent = cableRes ? cableRes.size + ' sq.mm' : 'N/A — exceeds largest listed motor size';
+
+  const brk = suggestBreaker(amp);
+  document.getElementById('mBreaker').textContent = brk ? brk.type + ' ' + brk.rating : '—';
+
+  // Gland cross-reference: 3-phase-4-wire -> 4 core cable by convention; single phase -> 2 core
+  const glandCore = phase === '3' ? '4' : '2';
+  let glandText = 'N/A';
+  if(cableRes && GLAND[glandCore]){
+    const gRow = GLAND[glandCore].rows.find(r => r[0] === cableRes.size);
+    if(gRow){
+      const mm = inchStrToMM(gRow[3]);
+      glandText = `${gRow[3]} (${mm} mm) — ${glandCore} Core`;
+    } else if(selectedMaterial === 'AL' && glandCore === '2'){
+      glandText = 'No 2-core gland data for Aluminium — use nearest 3/3.5/4-core gland size';
+    } else {
+      glandText = `${cableRes.size} sq.mm not listed for ${glandCore} core in gland chart`;
+    }
+  }
+  document.getElementById('mGland').textContent = glandText;
+
+  document.getElementById('mPoles').textContent = phase === '3' ? '3P+N (TPN)' : '2P (P+N)';
+
+  let note = `Formula: I = (HP × 746) / (${phase === '3' ? '√3 × V × PF × η' : 'V × PF × η'}), η = ${effPct}% assumed — standard calculation, not manufacturer data.${unit === 'KW' ? ` Load entered as ${loadVal} kW ≈ ${hp.toFixed(2)} HP.` : ''} Cable size is taken from the standard motor-sizing table (accounts for starting current and voltage drop, not just steady-state ampacity)`;
+  if(cableRes && !cableRes.exact) note += ` — based on the next standard motor size in the table (${cableRes.matchedHp} HP), since ${hp.toFixed(2)} HP is not listed exactly`;
+  note += '. Verify against the motor nameplate FLC and site conditions (cable run length, ambient temperature, grouping) before finalising.';
+  document.getElementById('mNote').textContent = note;
+}
+
+document.getElementById('mUnitGrid').addEventListener('click', (e) => {
+  const btn = e.target.closest('.core-btn'); if(!btn) return;
+  document.querySelectorAll('#mUnitGrid .core-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  computeMotorFromFormula();
+});
+document.getElementById('mPhaseGrid').addEventListener('click', (e) => {
+  const btn = e.target.closest('.core-btn'); if(!btn) return;
+  document.querySelectorAll('#mPhaseGrid .core-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const voltEl = document.getElementById('mVolt');
+  if(btn.dataset.ph === '1' && voltEl.value === '415') voltEl.value = 230;
+  if(btn.dataset.ph === '3' && voltEl.value === '230') voltEl.value = 415;
+  computeMotorFromFormula();
+});
+['mHp','mVolt','mPf','mEff'].forEach(id => {
+  document.getElementById(id).addEventListener('input', computeMotorFromFormula);
+});
+document.getElementById('mVolt').addEventListener('input', computeSpd);
+
+/* =========================================================
+   SPD (Surge Protection Device) Advisor
+   ========================================================= */
+const SPD_APP = {
+  main_no_lps: { type:'Type 2', detail:'Standard main distribution board protection for installations without a direct lightning strike risk — the default/most common SPD class per IEC 61643-11 / IS 15086.' },
+  main_lps:    { type:'Type 1 (or Type 1+2 combined)', detail:'Where the building has an external lightning protection system (LPS) or a direct overhead LT/HT line, a Type 1 SPD is needed at the main incomer to handle partial lightning current, typically combined with or backed up by Type 2 downstream.' },
+  sub_db:      { type:'Type 2', detail:'Sub-distribution boards downstream of an existing Type 1/Type 2 main SPD are typically protected with Type 2 SPDs, energy-coordinated with the upstream device.' },
+  motor_panel: { type:'Type 2 (+ Type 3 if VFD/electronics onboard)', detail:'Motor control panels generally need Type 2 protection; if the panel includes VFDs, PLCs, or other sensitive electronics, add Type 3 at those specific points.' },
+  point_use:   { type:'Type 3', detail:'Point-of-use protection for sensitive electronic equipment, installed close to the load, downstream of an upstream Type 1/2 SPD — Type 3 alone, without upstream protection, is not sufficient.' },
+  solar_outdoor: { type:'Type 1+2 (DC side), Type 2 (AC side)', detail:'Rooftop solar and other exposed outdoor installations carry higher direct/induced lightning risk — both DC (array/combiner) and AC (inverter output) sides typically need surge protection, with Type 1+2 combined units common on the DC side.' },
+};
+function computeSpd(){
+  const key = document.getElementById('spdApp').value;
+  const info = SPD_APP[key];
+  document.getElementById('spdType').textContent = info.type;
+  const V = parseFloat(document.getElementById('mVolt').value) || 415;
+  const ucGuideline = Math.round((V * 1.15) / 5) * 5;
+  document.getElementById('spdUc').textContent = '≥ ' + ucGuideline + ' V (approx.)';
+  document.getElementById('spdNote').textContent = info.detail + ' Uc (max. continuous operating voltage) should generally be ≥1.1× nominal system voltage per IEC 61643-11 guidance — this is a rule-of-thumb, not a specific product spec. Confirm final SPD selection (discharge current In/Imax, Up, pole count) against the manufacturer datasheet and a proper lightning risk assessment (IEC 62305) for the site.';
+}
+document.getElementById('spdApp').addEventListener('change', computeSpd);
+
+function fillMotorTable(){
+  const tbody = document.querySelector('#motorTable tbody');
+  tbody.innerHTML = '';
+  MOTOR.forEach(r => {
+    const flc = r[3] !== null ? r[3] : r[2]; // prefer 3-phase amp, else single-phase
+    const brk = suggestBreaker(flc);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><b style="color:var(--ink)">${r[0]}</b></td><td>${r[1]}</td><td>${dash(r[2])}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${brk ? brk.type + ' ' + brk.rating : '—'}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function updatePolycabAvailability(){
+  const wrap = document.getElementById('polycabTableWrap');
+  const note = document.getElementById('polycabMaterialNote');
+  const isCu = selectedMaterial === 'CU';
+  wrap.style.display = isCu ? 'block' : 'none';
+  note.style.display = isCu ? 'none' : 'block';
+}
+
+document.getElementById('materialOpts').addEventListener('click', (e) => {
+  const opt = e.target.closest('.material-opt');
+  if(!opt) return;
+  document.querySelectorAll('.material-opt').forEach(o => o.classList.remove('active'));
+  opt.classList.add('active');
+  selectedMaterial = opt.dataset.m;
+  renderGland();
+  fillRatingTable();
+  updatePolycabAvailability();
+  refreshAmpMaterialDependents();
+  computeMotorFromFormula();
+});
+
+/* =========================================================
+   QUICK SELECTOR — Current Rating tab
+   ========================================================= */
+const AMP_CORE_ORDER = ["2","3","3.5","4"];
+const AL_VOLT_OPTIONS = [
+  { key:'pvc11',   label:'1.1kV PVC',              air:2,  gnd:3  },
+  { key:'xlpe11',  label:'1.1kV XLPE',              air:4,  gnd:5  },
+  { key:'pvcht',   label:'3.3–11kV PVC (3 Core)',   air:6,  gnd:7  },
+  { key:'xlpeht3', label:'HT XLPE — 3 Core',         air:10, gnd:11 },
+];
+const MCB_SIZES = [6,10,16,20,25,32,40,50,63];
+
+let ampCat = 'ARM', ampCore = '3', ampLay = 'AIR', ampVolt = 'xlpe11', ampSize = null;
+
+function activateSubtab(id){
+  document.querySelectorAll('.subtab').forEach(t => t.classList.toggle('active', t.dataset.sub === id));
+  document.querySelectorAll('.subview').forEach(v => v.classList.toggle('active', v.id === id));
+}
+document.querySelectorAll('.subtab').forEach(st => {
+  st.addEventListener('click', () => activateSubtab(st.dataset.sub));
+});
+
+document.getElementById('catGrid').addEventListener('click', (e) => {
+  const btn = e.target.closest('.core-btn'); if(!btn) return;
+  document.querySelectorAll('#catGrid .core-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ampCat = btn.dataset.cat;
+  document.getElementById('armouredFields').style.display = ampCat === 'ARM' ? 'block' : 'none';
+  populateQuickSizeOptions();
+  computeQuickResult();
+});
+
+function populateVoltSelect(){
+  const sel = document.getElementById('voltSelect');
+  const cuNote = document.getElementById('voltCuNote');
+  if(selectedMaterial === 'CU'){
+    sel.style.display = 'none'; cuNote.style.display = 'block';
+  } else {
+    sel.style.display = ''; cuNote.style.display = 'none';
+    sel.innerHTML = '';
+    AL_VOLT_OPTIONS.forEach(o => {
+      const opt = document.createElement('option');
+      opt.value = o.key; opt.textContent = o.label;
+      sel.appendChild(opt);
+    });
+    sel.value = ampVolt;
+  }
+}
+document.getElementById('voltSelect').addEventListener('change', (e) => {
+  ampVolt = e.target.value; populateQuickSizeOptions(); computeQuickResult();
+});
+
+function buildAmpCoreGrid(){
+  const grid = document.getElementById('ampCoreGrid');
+  grid.innerHTML = '';
+  AMP_CORE_ORDER.forEach(c => {
+    const btn = document.createElement('div');
+    btn.className = 'core-btn' + (c === ampCore ? ' active' : '');
+    btn.dataset.core = c;
+    btn.innerHTML = `<span class="core-num">${c}</span>Core`;
+    btn.addEventListener('click', () => {
+      if(btn.disabled) return;
+      ampCore = c;
+      document.querySelectorAll('#ampCoreGrid .core-btn').forEach(b => b.classList.toggle('active', b.dataset.core === ampCore));
+      populateQuickSizeOptions(); computeQuickResult();
+    });
+    grid.appendChild(btn);
+  });
+  refreshAmpCoreStates();
+}
+function refreshAmpCoreStates(){
+  document.querySelectorAll('#ampCoreGrid .core-btn').forEach(b => {
+    const isTwo = b.dataset.core === '2';
+    b.disabled = (selectedMaterial === 'AL' && isTwo); // no 2-core Aluminium data in source chart
+    b.classList.toggle('active', b.dataset.core === ampCore);
+  });
+  if(selectedMaterial === 'AL' && ampCore === '2'){ ampCore = '3'; buildAmpCoreGrid(); }
+}
+
+document.getElementById('layGrid').addEventListener('click', (e) => {
+  const btn = e.target.closest('.core-btn'); if(!btn || btn.disabled) return;
+  document.querySelectorAll('#layGrid .core-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ampLay = btn.dataset.lay;
+  populateQuickSizeOptions(); computeQuickResult();
+});
+function refreshLayStates(){
+  document.querySelectorAll('#layGrid .core-btn').forEach(b => {
+    const isGnd = b.dataset.lay === 'GND';
+    b.disabled = (selectedMaterial === 'CU' && isGnd); // Polycab table: air rating only
+    b.classList.toggle('active', b.dataset.lay === ampLay);
+  });
+  if(selectedMaterial === 'CU' && ampLay === 'GND'){ ampLay = 'AIR'; refreshLayStates(); }
+}
+
+function refreshAmpMaterialDependents(){
+  populateVoltSelect();
+  refreshAmpCoreStates();
+  refreshLayStates();
+  populateQuickSizeOptions();
+  computeQuickResult();
+}
+
+function populateQuickSizeOptions(){
+  const sel = document.getElementById('ampSizeSelect');
+  let sizes = [];
+  if(ampCat === 'FLEX'){
+    sizes = RATING.filter(r => r[1] !== null).map(r => r[0]);
+  } else if(selectedMaterial === 'CU'){
+    sizes = POLYCAB_CU.map(r => r[0]);
+  } else {
+    const v = AL_VOLT_OPTIONS.find(o => o.key === ampVolt);
+    const col = ampLay === 'AIR' ? v.air : v.gnd;
+    sizes = RATING.filter(r => r[col] !== null).map(r => r[0]);
+  }
+  const prev = ampSize;
+  sel.innerHTML = '<option value="">— select —</option>';
+  sizes.forEach(sz => {
+    const opt = document.createElement('option');
+    opt.value = sz; opt.textContent = sz;
+    sel.appendChild(opt);
+  });
+  ampSize = sizes.includes(prev) ? prev : null;
+  sel.value = ampSize === null ? '' : ampSize;
+}
+document.getElementById('ampSizeSelect').addEventListener('change', (e) => {
+  ampSize = e.target.value === '' ? null : parseFloat(e.target.value);
+  computeQuickResult();
+});
+
+function computeQuickResult(){
+  const box = document.getElementById('quickResult');
+  document.getElementById('qMatLabel').textContent = selectedMaterial === 'CU' ? 'Cu' : 'Al';
+
+  if(ampSize === null){ box.style.display = 'none'; return; }
+  box.style.display = 'block';
+
+  let amp = null, note = '';
+
+  if(ampCat === 'FLEX'){
+    const row = RATING.find(r => r[0] === ampSize);
+    amp = row ? row[1] : null;
+    note = 'Flexible / building wire rating — source chart does not split this by conductor material (Copper is standard for flexible wiring); the Al/Cu toggle above does not change this value.';
+    activateSubtab('ratingView');
+    highlightAmpSize(ampSize);
+  } else if(selectedMaterial === 'CU'){
+    const row = POLYCAB_CU.find(r => r[0] === ampSize);
+    amp = row ? (ampCore === '2' ? row[1] : row[2]) : null;
+    note = 'Polycab Copper armoured/unarmoured, 1100V grade, rating in air (ground data not available for Copper in source chart).';
+    activateSubtab('polycabView');
+    highlightAmpSize(ampSize);
+  } else {
+    const v = AL_VOLT_OPTIONS.find(o => o.key === ampVolt);
+    const col = ampLay === 'AIR' ? v.air : v.gnd;
+    const row = RATING.find(r => r[0] === ampSize);
+    amp = row ? row[col] : null;
+    note = `Aluminium conductor, ${v.label}, laid in ${ampLay === 'AIR' ? 'air' : 'ground'} — as printed in source chart.`;
+    activateSubtab('ratingView');
+    highlightAmpSize(ampSize);
+  }
+
+  document.getElementById('qAmp').textContent = amp === null ? 'N/A' : amp + ' A';
+  document.getElementById('qMccb').textContent = amp === null ? '—' : (suggestMccb(amp) || 'N/A');
+
+  // Cable OD cross-reference from Gland chart (generic — not split by conductor material)
+  let od = null;
+  if(ampCat === 'ARM' && GLAND[ampCore]){
+    const gRow = GLAND[ampCore].rows.find(r => r[0] === ampSize);
+    od = gRow ? gRow[1] : null;
+  }
+  document.getElementById('qOd').textContent = od === null ? '—' : od + ' mm';
+  if(od === null && ampCat === 'ARM') note += ' Cable OD not listed in gland chart for this size/core.';
+  if(ampCat === 'FLEX') note += ' Cable OD not applicable (no armour/gland chart for flexible wire).';
+  note += ' Weight (kg/km) data has not been supplied — share a cable weight chart to add it.';
+  document.getElementById('qNote').textContent = note;
+}
+
+function suggestBreaker(amp){
+  if(amp === null || amp === undefined) return null;
+  if(amp <= 63){
+    const c = MCB_SIZES.filter(m => m >= amp);
+    return c.length ? { type:'MCB', rating: c[0] + ' A' } : { type:'MCB', rating: '63 A (max std.)' };
+  }
+  const c = MCCB_SIZES.filter(m => m >= amp);
+  return c.length ? { type:'MCCB', rating: c[0] + ' A' } : { type:'MCCB', rating: '800 A (max std.)' };
+}
+
+function populateAmpSizes(){ /* kept for compatibility — superseded by populateQuickSizeOptions */ }
+
+function highlightAmpSize(size){
+  document.querySelectorAll('#ratingTable tbody tr, #polycabTable tbody tr').forEach(tr => {
+    tr.classList.toggle('hl', size !== null && parseFloat(tr.dataset.size) === size);
+  });
+  const scroller = document.querySelector('.subview.active .table-scroll');
+  const hl = scroller ? scroller.querySelector('tr.hl') : null;
+  if(hl) hl.scrollIntoView({block:'center'});
+
+  const summary = document.getElementById('polycabSummary');
+  if(size !== null){
+    const row = POLYCAB_CU.find(r => r[0] === size);
+    const alRow = RATING.find(r => r[0] === size);
+    if(row || alRow){
+      summary.classList.add('active');
+      summary.innerHTML = `
+        ${row ? `<div class="amp-tile"><div class="k">Cu Twin Core (Air)</div><div class="v">${row[1]} <span>A</span></div></div>
+        <div class="amp-tile"><div class="k">Cu 3/3.5/4 Core (Air)</div><div class="v">${row[2]} <span>A</span></div></div>` : ''}
+        ${alRow ? `<div class="amp-tile"><div class="k">Building/Flexible Amp</div><div class="v">${alRow[1]} <span>A</span></div></div>` : ''}
+      `;
+    } else { summary.classList.remove('active'); summary.innerHTML=''; }
+  } else { summary.classList.remove('active'); summary.innerHTML=''; }
+}
+
+/* =========================================================
+   TAB NAVIGATION
+   ========================================================= */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.view).classList.add('active');
+  });
+});
+
+/* init */
+populateGlandSizes();
+buildCoreGrid();
+refreshCoreStates();
+renderGland();
+fillRatingTable();
+fillPolycabTable();
+fillMotorTable();
+updatePolycabAvailability();
+buildAmpCoreGrid();
+populateVoltSelect();
+refreshLayStates();
+populateQuickSizeOptions();
+computeQuickResult();
+computeMotorFromFormula();
+computeSpd();
+</script>
+</body>
+</html>
